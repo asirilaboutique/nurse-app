@@ -1,4 +1,5 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0"><title>Director Valeria Enfermera</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rodajes Enfermera</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
@@ -108,7 +109,7 @@ button.ia{border-color:var(--acc);color:var(--acc)}
 <div id="ap">
 <div class="w">
 <div class="k">Valeria Enfermera · director audiovisual</div>
-<div class="tabs" role="tablist"><button data-r="r3" aria-current="true">Rodaje 3 · Educación</button><button data-r="r2">Rodaje 2 · 13-nov (grabado)</button><button data-r="r1">Rodaje 1 · 7-nov (archivado)</button></div>
+<div class="tabs" role="tablist"><button data-r="r41" aria-current="true">Rodaje 4.1 · Chiguayante · niñas</button><button data-r="r42">Rodaje 4.2 · Los Ángeles · jueves</button><button data-r="r3">Rodaje 3 · Educación</button><button data-r="r2">Rodaje 2 · 13-nov (grabado)</button><button data-r="r1">Rodaje 1 · 7-nov (archivado)</button></div>
 <div id="hdr"></div>
 <div class="bar" aria-live="polite"><b id="bt">Progreso</b><span class="chip ok" id="nOk">0 ✓</span><span class="chip no" id="nNo">0 ✗</span><span class="chip" id="nPend"></span><span class="note" id="st">Conectando…</span></div>
 <div id="body"></div>
@@ -141,6 +142,7 @@ button.ia{border-color:var(--acc);color:var(--acc)}
 <div class="k">Valeria Enfermera · 🎙 Sala de estudio · voz en off <button data-m="ap" style="float:right">✕ Volver</button></div>
 <p class="s" id="esWarn" hidden></p>
 <details class="esTips"><summary>Antes de grabar (1 minuto)</summary><ol>
+<li><b>NUEVO 27-11 · Sesión «Tarde Chiguayante» (V55-V66):</b> elige esa categoría arriba. Graba primero V64 (la narración completa) y después las frases sueltas. Habla como si se lo contaras a una mamá amiga: cálida, sin apuro.</li>
 <li><b>Lugar:</b> dentro del clóset o junto a la cama con ropa y cojines: la tela se come el eco.</li>
 <li><b>Celular</b> a un palmo de la boca, de lado (45°), en modo avión. Usa audífonos con micrófono si tienes.</li>
 <li><b>Voz:</b> agua antes, sonríe al hablar (se escucha), di la frase una vez en voz baja y después grábala.</li>
@@ -280,13 +282,72 @@ const D3=[
 ["B11",5,"(Sin voz) Anotar hora y temperatura en una libreta.","Detalle de la mano escribiendo.","Inserto C23, L7"]];
 const RD3_SETS=[5,1,2,4,3];
 D2.sort((a,b)=>a[1]-b[1]);D3.sort((a,b)=>RD3_SETS.indexOf(a[1])-RD3_SETS.indexOf(b[1]));
+
+/* ---------- RODAJE 4 · CUIDADO INFANTIL (Amparo, 21-nov) · solo material A+ y A ---------- */
+SETS[6]={n:"Comedor · la comida",c:"#E08A3C",d:"Mesa con mantel de color y luz de ventana. Cámara a la altura de la mesa (altura de niña). Niñas de espalda o fuera de cuadro: solo manos y platos.",ward:"Ropa de color de calle: chaleco crema o terracota + jeans"};
+SETS[7]={n:"Pieza · la siesta",c:"#8E7CC3",d:"Luz baja y cálida (lámpara), cortina a medio cerrar. Voz susurrada. Niña dormida SIEMPRE de espalda o tapada: nunca la cara.",ward:"Ropa de color, tono suave"};
+SETS[8]={n:"Mesa de tareas · estudiar",c:"#3E8FB0",d:"Cenital (celular arriba) para manos, cuadernos y lápices de colores. Planos tuyos de frente, niñas de espalda.",ward:"Ropa de color"};
+SETS[9]={n:"Living · jugar",c:"#E0607E",d:"Cámara al ras del suelo (trípode bajo). Bloques, peluches, ronda. Grabar a 60 fps para cámara lenta. Niñas de espalda o desenfocadas.",ward:"Ropa de color de calle · toma doble con pijama azul marino en G79 y G88"};
+SETS[10]={n:"Entrada · llegada y despedida",c:"#5B8C5A",d:"Puerta de la casa. La mamá solo de espalda o brazo. Es el inicio y el cierre emocional del turno.",ward:"Pijama de enfermera azul marino completo + mochila"};
+SETS[11]={n:"Jardín amplio · aire libre",c:"#4F9D3A",d:"Los Ángeles. Plano abierto, sol de tarde (golden hour 18:30-20:00), nunca sol de frente. Viento: micrófono con peluche. Niñas de espalda o lejos.",ward:"Ropa de color, zapatillas, jockey"};
+SETS[12]={n:"Bajo el árbol · picnic",c:"#B08D3C",d:"Sombra del árbol, manta en el pasto. Planos cerrados de manos, fruta y libros. Tono conversado.",ward:"Ropa de color"};
+SETS[13]={n:"Portón y sendero",c:"#2F6E6A",d:"Llegada por el portón y caminata por el sendero con vegetación. Contraluz suave. Trípode alto para el plano general de la casa.",ward:"Pijama azul marino + mochila (llegada) · ropa de color de calle (caminata)"};
+const D41=[
+["G79",6,"Tú en la pega. Yo con tu hija.","A+ · Parte con 1 s de sonrisa a cámara. Niña de espalda comiendo en primer plano, desenfocada. 📸 También foto fija.","→ C33 · B15 · X16 · gancho principal del reel N19 v2"],
+["G80",6,"¿Comió? Sí. Y casi todo.","A+ · Cómplice, guiño, levantar el plato casi vacío. Sonrisa al final.","→ B15 · B17 · X16"],
+["C33",6,"Mientras trabajas, la cuido como lo harías tú: come a su hora, duerme su siesta y juega.","A · Cálida, contando con los dedos.","Cuerpo infantil · pega con X16"],
+["B15",6,"(Sin voz) Manito de la niña de 2 años tomando la cuchara; tú la ayudas.","A+ · Cenital, solo manos y plato. 📸 foto fija.","Inserto G79, G80, informe «Cómo comió»"],
+["B16",6,"(Sin voz) Servir fruta cortada en formas en un plato de color.","A · Detalle a 30 cm, luz de ventana.","Inserto historias de la mañana"],
+["B17",6,"(Sin voz) Chocar los vasos de agua: «¡salud!».","A+ · Solo manos (tuya y de la niña de 5). Risa de ambiente.","Inserto alegre para cualquier reel"],
+["G81",7,"La siesta también se cuida.","A+ · Susurrado, dedo en los labios, junto a la cama. Sonrisa suave.","→ L10 · B18 · X16"],
+["L10",7,"Antes de la siesta le leo un cuento, la tapo y me quedo cerca. Anoto cuánto durmió para contártelo en el informe.","A+ · Bloque largo susurrado, sentada en el borde de la cama.","Largo «La siesta» · pega con pantalla Siesta de Nurse App"],
+["B18",7,"(Sin voz) Tapar con la frazada a la niña dormida.","A+ · De espalda o solo pies y frazada. Luz de lámpara. 📸 foto fija.","Inserto L10, historias de la tarde"],
+["B19",7,"(Sin voz) Leer un cuento en el borde de la cama.","A · Libro en primer plano, manito en la página.","Inserto L10"],
+["B20",7,"(Sin voz) Cerrar la cortina, apagar la luz y salir en puntillas.","A · Plano medio de espalda tuya, 6 s.","Transición de cierre"],
+["G82",8,"¿Las tareas? Las hacemos juntas.","A+ · Sonrisa, lápiz en la mano, mirada a cámara.","→ C34 · B21 · X16"],
+["C34",8,"Hacemos las tareas juntas, pintamos y repasamos letras. Después te cuento lo que hicimos.","A · Pausado. Sin prometer resultados.","Cuerpo infantil"],
+["B21",8,"(Sin voz) Manito escribiendo o pintando; tú señalas con el dedo.","A+ · Cenital. Cuaderno sin nombre ni colegio visible. 📸 foto fija.","Inserto G82, carrusel «Un turno conmigo»"],
+["B22",8,"(Sin voz) Chocar los cinco al terminar la tarea.","A+ · Solo manos, en cámara lenta.","Inserto de remate para cualquier reel"],
+["G83",9,"Nadie dijo que cuidar no podía ser entretenido.","A+ · Sentada en el suelo con bloques, risa real.","→ C35 · B23 · X16"],
+["G88",9,"No soy niñera: soy enfermera. Y también juego a la pinta.","A+ · Media sonrisa, toma doble: ropa de color de calle y pijama azul marino.","→ C35 · B24 · X16 · hook inverso (pega con V30)"],
+["C35",9,"Juego con ellas en el suelo, a su altura. Así se sienten seguras y tú trabajas tranquila.","A · Agachada, cálida.","Cuerpo infantil"],
+["B23",9,"(Sin voz) Armar una torre de bloques, la manito pone el último y la torre se cae entre risas.","A+ · A ras de suelo, 60 fps. Es «Armó una torre de 6 bloques» del informe de la app.","Inserto estrella del reel N19 v2"],
+["B24",9,"(Sin voz) Ronda o baile con las tres niñas de espalda; tú de frente riendo.","A+ · 60 fps, plano abierto. 📸 foto fija.","Portada de carrusel y cierre emocional"],
+["B25",9,"(Sin voz) Agachada a la altura de la niña de 2 años, conversando.","A · Niña de espalda, tú de frente.","Inserto C35"],
+["B26",9,"(Sin voz) Anotas en Nurse App mientras las niñas juegan al fondo desenfocadas.","A+ · Por sobre el hombro, pantalla con datos de ejemplo.","Puente al segmento de la app (N19 v2)"],
+["G84",10,"Así parte mi turno: tú te vas a la pega y yo me quedo.","A+ · En la puerta, la mamá se va de espalda. Sonrisa a cámara.","→ L11 · X16"],
+["P11",10,"Te cuento cómo es un turno.","A · Natural, gesto hacia adentro.","Une ganchos infantiles con L11"],
+["L11",10,"Un turno conmigo es así: llego, conozco sus rutinas, comemos, jugamos, hacemos la siesta y las tareas. Y cuando terminas la pega, te llega un informe de cómo estuvo su día.","A+ · Bloque largo, caminando por la casa.","Largo «Un turno conmigo» · reel 45-60 s"],
+["B27",10,"(Sin voz) La mamá se despide desde la puerta; la niña, de tu mano y de espalda, dice chao.","A+ · Mamá solo de espalda o brazo. Con su permiso escrito.","Apertura del reel N19 v2"],
+["B28",10,"(Sin voz) La mamá vuelve y la niña corre a abrazarla; tú sonríes al fondo.","A+ · Niña de espalda. Cierre emocional. 📸 foto fija.","Cierre del reel N19 v2 y de L11"],
+["X16",10,"Escríbeme y coordinamos un turno.","A+ · Sonrisa sostenida 1 segundo al final.","Cierre infantil comodín"],
+["X17",10,"¿Trabajas en Conce o Chiguayante? Escríbeme y vemos tu horario.","A · Señalar abajo.","Cierre local"]];
+const D42=[
+["G85",11,"Vacaciones de verano: ¿y quién las acompaña?","A+ · Caminando por el pasto hacia cámara, golden hour. Sonrisa al partir.","→ C36 · B29 · X18 · campaña dic-feb"],
+["C36",11,"En vacaciones las acompaño: jugamos al aire libre, comen a su hora y no se olvidan del bloqueador.","A · Cálido, de pie en el jardín.","Cuerpo verano"],
+["B29",11,"(Sin voz) Jugar a la pelota con las dos niñas, de espalda.","A+ · Plano abierto, contraluz suave, 60 fps. 📸 foto fija.","Apertura del reel de verano"],
+["B30",11,"(Sin voz) Saltar la cuerda o el elástico.","A · Cámara lenta, pies y cuerda.","Inserto alegre"],
+["B31",11,"(Sin voz) Poner bloqueador en el brazo de una niña.","A+ · Solo brazo y manos.","Inserto C36, C37"],
+["G86",12,"A los 11 ya no quieren niñera. Pero sí alguien con quien conversar.","A+ · Sentada bajo el árbol, cálida, media sonrisa.","→ L12 · B33 · X18"],
+["L12",12,"Con las más grandes es distinto: conversamos, leemos, las ayudo con lo que necesiten y respeto su espacio. Tú sabes cómo están, sin que se sientan vigiladas.","A+ · Bloque largo, bajo el árbol.","Largo «Las más grandes» · público mamás de preadolescentes"],
+["C37",12,"Agua, sombra y bloqueador: en verano es lo primero que reviso.","A · Contar con dedos, botella de agua en la mano.","Tip estacional · aviso X15"],
+["B32",12,"(Sin voz) Picnic en la manta: fruta, jugo y manos tomando.","A+ · Cenital o 45°, niñas de espalda. 📸 foto fija.","Carrusel y portada de historias"],
+["B36",12,"(Sin voz) Cierras el turno en Nurse App bajo el árbol; las niñas juegan al fondo desenfocadas.","A+ · Por sobre el hombro, pantalla con datos de ejemplo. Encadena con KCLIP1 (cerrar turno → informe).","Puente juego real → app en reels de verano"],
+["B37",12,"(Sin voz) La mamá lee el informe en su celular: solo manos y pantalla.","A+ · Detalle, pantalla con datos de ejemplo (tarjeta «Cómo estuvo… hoy»). Sin cara de la mamá. Se puede grabar en cualquier mesa con buena luz.","Cierre «a la familia le llega el informe» · pega con V32"],
+["B33",12,"(Sin voz) Leer juntas bajo el árbol.","A · Libro, manos y hojas en primer plano.","Inserto L12"],
+["P12",13,"Ya llegué. ¿Jugamos?","A+ · Entras por el portón con la mochila; las niñas corren a recibirte de espalda.","Apertura del reel de verano · encadena con P8"],
+["B34",13,"(Sin voz) Caminar por el sendero con las dos niñas de la mano.","A+ · De espalda, contraluz, vegetación. 📸 foto fija.","Cierre emocional del reel de verano"],
+["B35",13,"(Sin voz) Plano general de la casa de campo con las tres jugando a lo lejos.","A+ · Trípode alto, 10 s fijos.","Establecimiento del reel de verano"],
+["X18",13,"Escríbeme por interno y armamos su verano.","A+ · Sonrisa sostenida en el portón.","Cierre verano"]];
+const R41_SETS=[10,6,8,9,7],R42_SETS=[13,11,12];
+D41.sort((a,b)=>R41_SETS.indexOf(a[1])-R41_SETS.indexOf(b[1]));D42.sort((a,b)=>R42_SETS.indexOf(a[1])-R42_SETS.indexOf(b[1]));
 const BL={G:"Gancho",C:"Cuerpo",X:"Cierre",P:"Puente",L:"Largo",B:"Toma de apoyo"};
-const RD={r1:{items:[],pre:"",title:"Rodaje 1"},r2:{items:[],pre:"r2b_",title:"Rodaje 2"},r3:{items:[],pre:"r3_",title:"Rodaje 3"}};
+const RD={r1:{items:[],pre:"",title:"Rodaje 1"},r2:{items:[],pre:"r2b_",title:"Rodaje 2"},r3:{items:[],pre:"r3_",title:"Rodaje 3"},r41:{items:[],pre:"r41_",title:"Rodaje 4.1"},r42:{items:[],pre:"r42_",title:"Rodaje 4.2"}};
 for(const b of"GCX")D1[b].forEach((t,i)=>RD.r1.items.push({id:b+(i+1),b,t,set:1}));
-D2.forEach(([id,s,t,d,e])=>RD.r2.items.push({id,b:id[0],t,set:s,d,e}));D3.forEach(([id,s,t,d,e])=>RD.r3.items.push({id,b:id[0],t,set:s,d,e}));
+D2.forEach(([id,s,t,d,e])=>RD.r2.items.push({id,b:id[0],t,set:s,d,e}));D3.forEach(([id,s,t,d,e])=>RD.r3.items.push({id,b:id[0],t,set:s,d,e}));D41.forEach(([id,s,t,d,e])=>RD.r41.items.push({id,b:id[0],t,set:s,d,e}));D42.forEach(([id,s,t,d,e])=>RD.r42.items.push({id,b:id[0],t,set:s,d,e}));
 const ROL={G:"gancho de 3-5 segundos que detiene el scroll",C:"cuerpo de 8-12 segundos que explica el servicio",X:"cierre de 3 segundos que invita a escribir por WhatsApp",P:"puente de 1-2 segundos que une un gancho con un cuerpo",L:"bloque largo de 15-25 segundos para un reel de 60-90 segundos",B:"toma de apoyo sin voz de 5-8 segundos"};
-let cr="r3";try{const v=localStorage.getItem("rodaje3");if(v==="r1"||v==="r2"||v==="r3")cr=v}catch(e){}
-const S={r1:{},r2:{},r3:{}},TK={r1:{},r2:{},r3:{}},RR={r1:{i:0,toma:1},r2:{i:0,toma:1},r3:{i:0,toma:1}};let db=null,sample=null;
+let cr="r41";try{const v=localStorage.getItem("rodaje3");if(["r1","r2","r3","r41","r42"].includes(v))cr=v}catch(e){}
+const S={r1:{},r2:{},r3:{},r41:{},r42:{}},TK={r1:{},r2:{},r3:{},r41:{},r42:{}},RR={r1:{i:0,toma:1},r2:{i:0,toma:1},r3:{i:0,toma:1},r41:{i:0,toma:1},r42:{i:0,toma:1}};let db=null,sample=null;
 const $=x=>document.getElementById(x);
 const items=()=>RD[cr].items, st=id=>S[cr][id]||{}, txt=it=>st(it.id).texto||it.t, ro=()=>cr==="r1";
 function setSt(m){$("st").textContent=m}
@@ -306,6 +367,10 @@ if(ro()){H.innerHTML=`<h1>Rodaje 1,<br><i>material final creado.</i></h1><div cl
 for(const b of"GCX"){const h=document.createElement("h2");h.textContent=({G:"① Ganchos · 40",C:"② Cuerpos · 12",X:"③ Cierres · 5"})[b];B.appendChild(h);const L=document.createElement("div");L.className="list";B.appendChild(L);items().filter(i=>i.b===b).forEach(it=>row(it,L))}}
 else if(cr==="r3"){H.innerHTML=`<h1>Rodaje 3: educación,<br><i>datos que se guardan.</i></h1><p class="s"><b>Amparo:</b> «¿Sabías que…?», tips, mitos y la serie <b>Las 3 a.m.</b> Cada gancho trae su tip y se pega con los cierres de los rodajes 1 y 2. El <b>set 5 (mesa)</b> es nuevo: tomas de manos y detalles <b>sin rostro y sin voz</b> que faltaban para cortar los reels ya hechos (presión, pastillero, gasas, reporte de WhatsApp, timbre). Orden sugerido: mesa con luz de mañana → fondo blanco → escalera → exterior → sillón con lámpara para Las 3 a.m.</p><div class="arch">🩺 <b>Límites V4:</b> cada tip clínico se publica con el aviso <b>X15</b>. Sin rostros de bebés ni pacientes; B1 y B9 solo con autorización escrita de quien aparece. L9 «Esta noche duermes tú»: turnos de noche confirmados ✓.</div><div class="sets">${RD3_SETS.map(k=>`<div class="set" style="--c:${SETS[k].c}"><b>Set ${k} · ${SETS[k].n}</b><span>${SETS[k].d}</span><br><span>👕 ${SETS[k].ward}</span></div>`).join("")}</div><p class="note">Total: 16 ganchos + 12 tips + 3 largos + 2 puentes + 4 cierres + 14 tomas de apoyo = <b>51 tomas</b>. Rinde unos 16 reels educativos nuevos y le da cortes de apoyo a los 37 reels ya programados.</p>`;$("bt").textContent="Rodaje 3";
 for(const k of RD3_SETS){const s=SETS[k],h=document.createElement("h2");h.innerHTML=`Set ${k} · ${s.n}<span class="tag" style="--c:${s.c}">${items().filter(i=>i.set===k).length} tomas</span>`;B.appendChild(h);const L=document.createElement("div");L.className="list";B.appendChild(L);items().filter(i=>i.set===k).forEach(it=>row(it,L))}}
+else if(cr==="r41"||cr==="r42"){const one=cr==="r41",K=one?R41_SETS:R42_SETS;
+H.innerHTML=one?`<h1>Rodaje 4.1: cuidado infantil,<br><i>cálido y de juego.</i></h1><p class="s"><b>Amparo:</b> esto no es clínico. Es cómo se siente un turno contigo: comer, la siesta, las tareas y el juego, en Chiguayante con las niñas de 2, 5 y 6 años. Tú hablas a cámara; las niñas aparecen de espalda, desenfocadas o solo sus manos. Todo el guion es <b>A+ o A</b>: lo B y C ya quedó afuera. Orden: entrada → comedor → tareas → living → siesta (al final, cuando de verdad tienen sueño).</p><div class="arch">🧸 <b>Reglas del set:</b> nada de caras de niñas (si se cuela una, se difumina en post); sin nombres, colegio ni dirección a la vista; cada gancho parte con 1 s de tu sonrisa a cámara; toma doble con ropa de color de calle y pijama de enfermera azul marino en G79, G84 y G88 (no hay pijama infantil ni de Navidad); las tomas con 📸 se repiten como foto fija en la Canon (RAW). Cámara a 60 fps en el living para cámara lenta. Mamá solo de espalda o brazo, con permiso escrito.</div>`:`<h1>Rodaje 4.2: verano en el campo,<br><i>jueves en Los Ángeles.</i></h1><p class="s"><b>Amparo:</b> niñas de 9 y 11 años, casa de campo con jardín grande y mucha vegetación. Es el material para la campaña de <b>vacaciones de verano</b> (diciembre a febrero). Graba en la tarde, con el sol bajo. Todo es <b>A+ o A</b>. Orden: portón → jardín → árbol.</p><div class="arch">🌳 <b>Reglas del set:</b> niñas de espalda, lejos o solo manos; con 11 años pregúntale si quiere salir (aunque sea de espalda) y respeta su no; micrófono con peluche por el viento; sol nunca de frente; tomas con 📸 también como foto fija. Antes de publicar Los Ángeles, confirmar si atiendes ahí: si no, el material se usa sin decir la comuna.</div>`;
+H.innerHTML+=`<div class="sets">${K.map(k=>`<div class="set" style="--c:${SETS[k].c}"><b>Set ${k} · ${SETS[k].n}</b><span>${SETS[k].d}</span><br><span>👕 ${SETS[k].ward}</span></div>`).join("")}</div><p class="note">${one?"Total: 7 ganchos + 1 puente + 3 cuerpos + 2 largos + 2 cierres + 14 tomas de apoyo = <b>29 tomas</b> (~60 min con niñas, contando pausas). Rinde 6 reels, 3 carruseles, 10+ historias y el reel N19 v2 con imagen real.":"Total: 2 ganchos + 1 puente + 2 cuerpos + 1 largo + 1 cierre + 9 tomas de apoyo = <b>16 tomas</b> (~45 min). Rinde 3 reels de verano, 1 carrusel y 6 historias."}</p>`;$("bt").textContent=RD[cr].title;
+for(const k of K){const s=SETS[k],h=document.createElement("h2");h.innerHTML=`Set ${k} · ${s.n}<span class="tag" style="--c:${s.c}">${items().filter(i=>i.set===k).length} tomas</span>`;B.appendChild(h);const L=document.createElement("div");L.className="list";B.appendChild(L);items().filter(i=>i.set===k).forEach(it=>row(it,L))}}
 else{H.innerHTML=`<h1>Rodaje 2: 50 tomas,<br><i>encadenadas al rodaje 1.</i></h1><p class="s">Todo va a cámara salvo lo que marques ✗. <b>Set 1 = mismo fondo y uniforme del rodaje 1</b>: esos ganchos y puentes se pegan con los 12 cuerpos y 5 cierres ya grabados, así un gancho nuevo rinde varios anuncios. El sillón (set 3) es para <b>reels largos</b> de 60-90 s con bloques L. Una toma buena por frase; si sale mala, se repite sola.</p><div class="arch"><b>🎥 Modo sola, todo por audio.</b> El celular queda fijo justo bajo el lente como teleprompter: no lo tocas. Al tocar ▶ Partir: (1) el director lee en voz alta frase, toma y OBS; (2) tres pitidos; (3) flash y corre el cronómetro; (4) al terminar dices <b>«buena»</b> → suena buena y pasa a la siguiente, o <b>«mala»</b> → se marca ✗, suena mala y parte la toma 2 con un consejo. Si no respondes, vuelve a preguntar. «Pausa» detiene y «lista» sigue. Cambio de set: se pausa solo.</div>
 <div class="sets">${Object.entries(SETS).map(([k,s])=>`<div class="set" style="--c:${s.c}"><b>Set ${k} · ${s.n}</b><span>${s.d}</span><br><span>👕 ${s.ward}</span></div>`).join("")}</div>
 <p class="note">Total: 22 ganchos + 8 puentes + 8 cuerpos + 6 bloques largos + 6 cierres = <b>50 tomas</b>. En modo sola: 44 × 20 s + 6 × 40 s ≈ 19 min de cámara, ~45 min con cambios de set y repeticiones. Combinando con el rodaje 1 salen más de 60 anuncios y 6 reels largos.</p>`;$("bt").textContent="Rodaje 2";
@@ -319,7 +384,7 @@ const c=document.createElement("button");c.textContent="Cancelar";c.onclick=()=>
 async function improve(id){const it=items().find(i=>i.id===id),r=$("it-"+id);let box=r.querySelector(".sug");if(box)box.remove();
 box=document.createElement("div");box.className="sug";box.innerHTML='<span class="note">Pensando 3 versiones…</span>';r.appendChild(box);
 const prompt=`Eres copywriter de anuncios de Meta para "Valeria Enfermera", enfermera titulada a domicilio en Talca, Chile (8 años de experiencia, registro en Superintendencia de Salud). Público: hijas de 30-60 años que cuidan o viven lejos de sus padres, pacientes recién operados, cuidadoras agotadas.
-Reescribe esta frase, que es un ${ROL[it.b]}, en 3 versiones mejores. Se graba en este set: ${SETS[it.set].n}. Reglas: primera persona de Valeria cuando hable de ella, español chileno natural y cálido (no neutro), frases cortas para decir en voz alta, máximo ${it.b==="C"?28:16} palabras, sin promesas clínicas ni resultados garantizados, sin mencionar pacientes reales, sin escasez falsa, procedimientos solo "con indicación de tu médico", nunca la palabra "profesional".
+Reescribe esta frase, que es un ${ROL[it.b]}, en 3 versiones mejores. Se graba en este set: ${SETS[it.set].n}.${cr==="r41"||cr==="r42"?" OJO: esta frase es de cuidado infantil por horas, para mamás y papás que trabajan; tono cálido, cercano y juguetón, nada clínico, sin prometer desarrollo ni aprendizajes.":""} Reglas: primera persona de Valeria cuando hable de ella, español chileno natural y cálido (no neutro), frases cortas para decir en voz alta, máximo ${it.b==="C"?28:16} palabras, sin promesas clínicas ni resultados garantizados, sin mencionar pacientes reales, sin escasez falsa, procedimientos solo "con indicación de tu médico", nunca la palabra "profesional".
 Frase actual: "${txt(it)}"
 Responde SOLO un JSON: {"opciones":["...","...","..."]}`;
 try{const out=await sample.json(prompt,{modelTier:"default"});const ops=(out&&out.opciones)||[];box.innerHTML='<span class="note">Toca una para usarla:</span>';
@@ -335,10 +400,8 @@ const cs=ro()?"":" · SET "+it.set+" "+SETS[it.set].n.toUpperCase();
 $("tpCode").textContent=it.id+" · TOMA "+R.toma+" · "+(R.i+1)+"/"+q.length+cs;$("tpTxt").textContent=txt(it);
 $("tpNext").textContent=nx?(nx.set!==it.set&&!ro()?"⚠ CAMBIO DE SET → "+SETS[nx.set].n+" · ":"Sigue → ")+nx.id+": "+txt(nx):"Última frase 🎉";
 const L=Object.entries(TK[cr]).sort((a,b)=>a[1].at-b[1].at);$("log").textContent=L.length?L.length+" tomas: "+L.map(([k,v])=>v.id+"-T"+v.toma+(v.buena?"★":"")+(v.mala?"✗":"")).join(" · "):"Sin tomas todavía."}
-async function push(){draw();lsSave();if(db)try{await db.doc(RD[cr].pre+"rodaje/actual").set({i:RR[cr].i,toma:RR[cr].toma,at:Date.now()})}catch(e){}}
-function lsSave(){try{localStorage.setItem("dirTK",JSON.stringify(TK));localStorage.setItem("dirRR",JSON.stringify(RR))}catch(e){}}
-try{const t=JSON.parse(localStorage.getItem("dirTK")||"null");if(t){TK.r1=t.r1||{};TK.r2=t.r2||{};TK.r3=t.r3||{}}const q=JSON.parse(localStorage.getItem("dirRR")||"null");if(q){RR.r1=q.r1||RR.r1;RR.r2=q.r2||RR.r2;RR.r3=q.r3||RR.r3}}catch(e){}
-async function logTake(extra){setTimeout(lsSave,50);const{it,R}=cur();if(!it)return;const k=it.id+"_T"+R.toma;TK[cr][k]={...(TK[cr][k]||{}),id:it.id,set:it.set,toma:R.toma,texto:txt(it),at:Date.now(),...extra};draw();if(db)try{await db.doc(RD[cr].pre+"tomas/"+k).set(TK[cr][k])}catch(e){}}
+async function push(){draw();if(db)try{await db.doc(RD[cr].pre+"rodaje/actual").set({i:RR[cr].i,toma:RR[cr].toma,at:Date.now()})}catch(e){}}
+async function logTake(extra){const{it,R}=cur();if(!it)return;const k=it.id+"_T"+R.toma;TK[cr][k]={...(TK[cr][k]||{}),id:it.id,set:it.set,toma:R.toma,texto:txt(it),at:Date.now(),...extra};draw();if(db)try{await db.doc(RD[cr].pre+"tomas/"+k).set(TK[cr][k])}catch(e){}}
 function mv(d){RR[cr].i+=d;RR[cr].toma=1;push()}
 let actx=null;function beep(fs){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.55;o.connect(g).connect(actx.destination);const t=actx.currentTime+i*.16;o.start(t);o.stop(t+.14)})}catch(e){}}
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="es-CL";u.rate=1.05;const vs=speechSynthesis.getVoices();u.voice=vs.find(v=>/^es/i.test(v.lang))||null;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -429,7 +492,7 @@ render();
 sample=await C.use("sample");render();
 db=await C.use("db");if(!db){setSt("Inicia sesión para guardar");return}
 const t=setTimeout(()=>setSt("Tardando en cargar… tus cambios igual se guardan"),10000);
-for(const r of["r1","r2","r3"]){const p=RD[r].pre;
+for(const r of["r1","r2","r3","r41","r42"]){const p=RD[r].pre;
 try{db.doc(p+"rodaje/actual").onSnapshot(d=>{const v=d&&d.data&&d.data();if(v&&typeof v.i==="number"){RR[r]={i:v.i,toma:v.toma||1};if(r===cr)draw()}},()=>{});
 db.collection(p+"tomas").onSnapshot(sn=>{(sn.docs||[]).forEach(d=>{TK[r][d.id]=d.data()});if(r===cr)draw()},()=>{});
 db.collection(p+"decisiones").onSnapshot(sn=>{clearTimeout(t);(sn.docs||[]).forEach(d=>{S[r][d.id]=d.data()});if(r===cr)render();setSt("Al día ✓")},e=>{clearTimeout(t);setSt("No se pudo leer lo guardado")})}catch(e){clearTimeout(t);setSt("No se pudo conectar")}}})();
@@ -464,7 +527,43 @@ const VO=[
 ["V27","Te pregunté","Me preguntaron si necesito orden médica. Para inyectables y curaciones, sí. Para acompañar y revisar remedios, no.","Conversada, como respondiendo un comentario.","Formato «respondiendo a tu comentario» · encadena con L5",8],
 ["V28","Firma corta","Valeria. Enfermera. A domicilio.","Staccato, una pausa entre palabras.","Logo final en loop de reels cortos",3],
 ["V29","Carta a la cuidadora","Si estás leyendo esto a medianoche, después de dejar a tu mamá acostada, quiero que sepas algo: no eres mala hija por estar cansada. Cuidar cansa. Y pedir ayuda también es cuidar.","Íntima, muy lenta, casi en susurro.","Carrusel-carta o reel con texto sobre fondo arena · encadena con G57/L4",14],
+["V31","Infantil","Tú en la pega. Yo con tu hijo.","Segura y cálida, sonrisa en «yo».","Gancho del reel N19 v2 y de todo cuidado infantil",3],
+["V32","Infantil","Comió, durmió su siesta, jugó y se rió harto. Te lo cuento todo en el informe.","Alegre, como contándole a la mamá en la puerta.","Sobre pantallas de Nurse App (cuidado infantil)",6],
+["V33","Infantil","Cuidado infantil por horas, con enfermera.","Clara, firme.","Firma de piezas infantiles",3],
+["V34","Verano","Este verano, que alguien de confianza las acompañe.","Cálida, luminosa.","Reel y carrusel de vacaciones (rodaje 4.2)",4],
+["V35","Infantil","Antes de la siesta le leo un cuento, la tapo y me quedo cerca. Anoto cuánto durmió para contártelo en el informe.","Susurrada, muy lenta.","Respaldo de L10 · reel «La siesta» sobre B18-B20",8],
+["V36","Infantil","Un turno conmigo es así: llego, conozco sus rutinas, comemos, jugamos, hacemos la siesta y las tareas. Y cuando terminas la pega, te llega un informe de cómo estuvo su día.","Cálida, ritmo de paseo.","Respaldo de L11 · reel «Un turno conmigo»",12],
+["V37","Verano","Con las más grandes es distinto: conversamos, leemos y respeto su espacio. Tú sabes cómo están, sin que se sientan vigiladas.","Cómplice, tranquila.","Respaldo de L12 · rodaje 4.2",9],
+["V38","Infantil","Nadie dijo que cuidar no podía ser entretenido.","Sonriendo, con risa al final.","Gancho reel de juego (B23, B24)",3],
+["V39","Infantil","No soy niñera: soy enfermera. Y también juego a la pinta.","Media sonrisa, pausa antes de «Y también».","Hook inverso infantil (G88)",4],
+["V40","Infantil","¿Comió? Sí. Y casi todo.","Cómplice, como respondiendo a la mamá.","Gancho historia/reel comedor (B15)",3],
+["V41","Infantil","La siesta también se cuida.","Susurrada.","Gancho reel siesta",2],
+["V42","Infantil","Tú cierras el computador. Yo cierro el turno. Y te llega cómo estuvo su día.","Ritmo de contraste, calma al final.","Puente juego → Nurse App (B26, B36, B37)",6],
+["V43","Infantil","Así parte mi turno: tú te vas a la pega y yo me quedo.","Cálida, sonrisa.","Apertura con B27 (despedida)",4],
+["V44","Infantil","Y cuando vuelves, ella corre a abrazarte. Eso no se registra en ninguna app.","Emotiva y sobria, pausa antes de «Eso».","Cierre emocional con B28",6],
+["V45","Verano","Vacaciones de verano: ¿y quién las acompaña?","Luminosa, pregunta abierta.","Gancho campaña verano (4.2)",3],
+["V46","Verano","Agua, sombra y bloqueador: en verano es lo primero que reviso.","Clara, contando.","Tip verano niños y adultos mayores · lleva V6",5],
+["V47","Nurse App","Cada visita termina en un informe. Tú lo revisas en tu celular, con tu PIN, cuando quieras.","Tranquila, segura.","Cualquier pieza de Nurse App (portal familia)",6],
+["V48","Nurse App","No es un seguimiento en vivo: es un informe claro, revisado por mí antes de enviártelo.","Firme, honesta.","Aclaración obligatoria en piezas de la app",6],
+["V49","Navidad","En diciembre la pega aprieta. Si necesitas unas horas, yo me quedo con los niños.","Cercana, práctica.","Campaña diciembre infantil",6],
+["V50","Navidad","Regala tiempo: unas horas para que quien cuida pueda descansar esta Navidad.","Cálida.","Gift card diciembre (pega con V7, V25)",5],
+["V51","Conce","Estoy en Concepción y Chiguayante. Escríbeme y vemos el mejor día.","Directa, alegre.","Cierre local Conce (todas las piezas de la zona)",4],
+["V52","Educación","Si tiene fiebre y la ves decaída, no esperes: consulta. Si es una duda, escríbeme y la conversamos.","Calma, firme en «consulta».","Tip infantil · lleva V6",7],
+["V53","Firma","Valeria. Enfermera. También para los más chicos.","Staccato, sonrisa en «chicos».","Firma corta de piezas infantiles",3],
+["V54","Historias","Hoy tengo turno con tres niñas. Les cuento cómo nos va.","Mañanera, energía.","Historia de la mañana el día del rodaje / turnos infantiles",4],
 ["V30","Hook inverso","No soy la enfermera del hospital. Soy la que llega a tu casa.","Segura, con media sonrisa.","Gancho para cualquier reel de presentación · encadena con G58/L1",4]
+,["V55","Niños · tarde Chiguayante","¿Quién acompaña a tus hijos mientras trabajas? Te muestro una tarde real.","Pregunta cálida, sin drama. Sonrisa en la segunda frase.","GANCHO · sobre MVI_1082/1083 (llegada)",4],
+["V56","Niños · tarde Chiguayante","Así fue una tarde en Chiguayante.","Alegre, como contando algo bonito.","Gancho corto alternativo · historias y reel",2],
+["V57","Niños · tarde Chiguayante","Llego, saludo y me cuentan todo lo que hicieron en el colegio.","Ritmo de paseo, sonriendo.","Sobre MVI_1082/1083 (entrada) · IMG_1086",4],
+["V58","Niños · tarde Chiguayante","Después, las tareas: letras, números y harto color. Las acompaño a su ritmo.","Pausado, cariñosa.","Sobre MVI_1087-1092 + fotos IMG_1093-1104 (tareas)",5],
+["V59","Niños · tarde Chiguayante","A la hora de once comemos juntas y conversamos de su día.","Cálida, tono de mesa familiar.","Sobre MVI_1106-1108 (mesa naranja)",4],
+["V60","Niños · tarde Chiguayante","Y después, al patio: pelotas, risas y a moverse un rato.","Con energía, risa al final.","Sobre MVI_1109-1114 + IMG_1115-1133 (jardín)",4],
+["V61","Niños · tarde Chiguayante","Cuando vuelves, te cuento cómo estuvo su día.","Calma, como cerrando.","Puente a Nurse App / informe · MVI_1134",3],
+["V62","Niños · tarde Chiguayante","Enfermera de profesión, con el cuidado y la paciencia que tus hijos necesitan.","Segura, sin sonar a aviso. Nunca «profesional».","Diferenciador · antes del cierre",4],
+["V63","Niños · tarde Chiguayante","Una semana al mes estoy en Concepción y Chiguayante. Escríbeme y coordinamos un turno.","Clara, sonrisa al final. Sostener 1 s después.","CIERRE Conce · encaja con bip del kit",5],
+["V64","Niños · tarde Chiguayante","Una tarde conmigo es así: llego, hacemos las tareas, tomamos once, salimos al patio a jugar, y cuando vuelves te cuento cómo estuvo su día.","Bloque continuo, ritmo de paseo, respirar en cada coma.","LARGO · narración completa del reel 20-25 s (una sola toma)",12],
+["V65","Niños · tarde Chiguayante","Tú tranquila en la pega. Ellas felices en la casa.","Contraste, pausa en el punto.","Gancho alternativo / historia 18:00",3],
+["V66","Niños · tarde Chiguayante","Este verano, que alguien de confianza las acompañe.","Luminosa, cálida.","Cierre verano · regraba V34 con energía de tarde",3]
 ].map(([id,cat,t,tone,use,sec])=>({id,cat,t,tone,use,sec}));
 const ES={i:0,rec:null,stream:null,chunks:[],t0:0,raf:0,an:null,ac:null,db:null,takes:[],wl:null};
 const esMime=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
@@ -501,11 +600,12 @@ function esStop(){cancelAnimationFrame(ES.raf);if(ES.stream){ES.stream.getTracks
 $("esCat").innerHTML='<option value="">Todas las voces</option>'+[...new Set(VO.map(v=>v.cat))].map(c=>`<option>${c}</option>`).join("");$("esCat").onchange=esList;
 $("esGo").onclick=esGo;$("esGood").onclick=()=>esMark(true);$("esBad").onclick=()=>esMark(false);$("esBack").onclick=esClose;
 $("esPrev").onclick=()=>{if(ES.i>0){ES.i--;esDraw()}};$("esNext").onclick=()=>{if(ES.i<VO.length-1){ES.i++;esDraw()}};
-$("esDl").onclick=()=>{const g=ES.takes.filter(t=>t.ok);if(!g.length){$("esPh").textContent="Aún no hay buenas";return}const fl=g.map(t=>new File([t.blob],"VO_"+t.id+"_T"+t.n+"."+esExt,{type:esMime||"audio/webm"}));if(navigator.canShare&&navigator.canShare({files:fl})){navigator.share({files:fl}).catch(e=>{if(!e||e.name!=="AbortError")g.forEach((t,j)=>setTimeout(()=>esSave(t),j*900))});return}g.forEach((t,j)=>setTimeout(()=>esSave(t),j*900))};
+$("esDl").onclick=()=>{const g=ES.takes.filter(t=>t.ok);if(!g.length){$("esPh").textContent="Aún no hay buenas";return}g.forEach((t,j)=>setTimeout(()=>esSave(t),j*400))};
 document.addEventListener("keydown",e=>{if($("esRec").hidden)return;const k=e.key;if(k===" "||k==="Enter"){e.preventDefault();esGo()}else if(k==="ArrowUp"||k==="b")esMark(true);else if(k==="ArrowDown"||k==="m")esMark(false)});
 if(!window.MediaRecorder||!navigator.mediaDevices){$("esWarn").hidden=false;$("esWarn").textContent="Este navegador no graba audio. Usa Chrome en asirilaboutique.github.io/nurse-app/director"}
 esAll().then(esList);
 </script>
+
 <!--evo-->
 <style id="evoCss">
 .modes{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
@@ -554,11 +654,11 @@ esAll().then(esList);
  if(window.__evo)return;window.__evo=1;
  const E=s=>document.getElementById(s);
  /* ---------- persistencia local de decisiones (sin conexión a la base) ---------- */
- try{const s=JSON.parse(localStorage.getItem("dirS")||"null");if(s)for(const r of["r1","r2","r3"])Object.assign(S[r],s[r]||{})}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem("dirS")||"null");if(s)for(const r of["r1","r2","r3","r41","r42"])Object.assign(S[r],s[r]||{})}catch(e){}
  const _save=save;save=async function(id,patch){await _save(id,patch);try{localStorage.setItem("dirS",JSON.stringify(S))}catch(e){}};
  /* ---------- estadísticas del rodaje actual ---------- */
  function stats(){const its=items();const good=new Set(Object.values(TK[cr]).filter(v=>v.buena).map(v=>v.id));const q=its.filter(i=>st(i.id).estado!=="no");const done=q.filter(i=>good.has(i.id));const pend=q.filter(i=>!good.has(i.id));return{its,q,good,done,pend}}
- const TITLES={r1:"Rodaje 1 · archivado",r2:"Rodaje 2 · 50 tomas",r3:"Rodaje 3 · Educación"};
+ const TITLES={r1:"Rodaje 1 · archivado",r2:"Rodaje 2 · 50 tomas",r3:"Rodaje 3 · Educación",r41:"Rodaje 4.1 · Chiguayante",r42:"Rodaje 4.2 · Los Ángeles"};
  const todayK=()=>new Date().toISOString().slice(0,10);
  const PRE=["Batería sobre 50 % y modo avión","Celular fijo justo bajo el lente (teleprompter)","Luz de frente o de ventana, nunca a tu espalda","Uniforme del primer set puesto","Agua a mano y voz tibia"];
  function preState(){try{return JSON.parse(localStorage.getItem("evoPre_"+todayK())||"[]")}catch(e){return[]}}
