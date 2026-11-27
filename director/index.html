@@ -601,7 +601,7 @@ $("esCat").innerHTML='<option value="">Todas las voces</option>'+[...new Set(VO.
 $("esGo").onclick=esGo;$("esGood").onclick=()=>esMark(true);$("esBad").onclick=()=>esMark(false);$("esBack").onclick=esClose;
 $("esPrev").onclick=()=>{if(ES.i>0){ES.i--;esDraw()}};$("esNext").onclick=()=>{if(ES.i<VO.length-1){ES.i++;esDraw()}};
 /* 27-11 PUENTE VOZ: sube cada toma directo a Drive ("VALERIA · Voz en off") */
-const VOZ_URL="https://script.google.com/macros/s/AKfycbwHBS_iuEkDu7dRCEsLi7uxI3He4jjRoesCSQo78VIG-3OUqyi43aQPCABK55Na9xhf/exec", VOZ_LLAVE="PEGAR_FRASE_AQUI";
+const VOZ_URL="https://script.google.com/macros/s/AKfycbwHBS_iuEkDu7dRCEsLi7uxI3He4jjRoesCSQo78VIG-3OUqyi43aQPCABK55Na9xhf/exec", VOZ_LLAVE="FABB87";
 async function vozSubir(t){const f=new File([t.blob],"VO_"+t.id+"_T"+t.n+"."+esExt,{type:t.blob.type||("audio/"+esExt)});
  const r=await fetch(VOZ_URL,{method:"POST",body:JSON.stringify({llave:VOZ_LLAVE,accion:"sesion",nombre:f.name,mime:f.type,bytes:f.size,sub:"Voz en off · Chiguayante"})});const j=await r.json();
  if(!j.ok)throw new Error(j.error||"puente");
