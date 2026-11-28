@@ -142,6 +142,7 @@ button.ia{border-color:var(--acc);color:var(--acc)}
 <div class="k">Valeria Enfermera · 🎙 Sala de estudio · voz en off <button data-m="ap" style="float:right">✕ Volver</button></div>
 <p class="s" id="esWarn" hidden></p>
 <details class="esTips"><summary>Antes de grabar (1 minuto)</summary><ol>
+<li><b>PEDIDO AMPARO · Primera salida TALCA (V67-V75):</b> elige la categoría «Niños · Talca (primera salida)». Graba primero V67, V68 y V69: con esas tres armo las versiones Talca. Haz 2 tomas de cada una, deja 1 segundo de silencio al terminar, marca ★ la mejor y toca ☁ Subir a Drive.</li>
 <li><b>NUEVO 27-11 · Sesión «Tarde Chiguayante» (V55-V66):</b> elige esa categoría arriba. Graba primero V64 (la narración completa) y después las frases sueltas. Habla como si se lo contaras a una mamá amiga: cálida, sin apuro.</li>
 <li><b>Lugar:</b> dentro del clóset o junto a la cama con ropa y cojines: la tela se come el eco.</li>
 <li><b>Celular</b> a un palmo de la boca, de lado (45°), en modo avión. Usa audífonos con micrófono si tienes.</li>
@@ -564,6 +565,15 @@ const VO=[
 ["V64","Niños · tarde Chiguayante","Una tarde conmigo es así: llego, hacemos las tareas, tomamos once, salimos al patio a jugar, y cuando vuelves te cuento cómo estuvo su día.","Bloque continuo, ritmo de paseo, respirar en cada coma.","LARGO · narración completa del reel 20-25 s (una sola toma)",12],
 ["V65","Niños · tarde Chiguayante","Tú tranquila en la pega. Ellas felices en la casa.","Contraste, pausa en el punto.","Gancho alternativo / historia 18:00",3],
 ["V66","Niños · tarde Chiguayante","Este verano, que alguien de confianza las acompañe.","Luminosa, cálida.","Cierre verano · regraba V34 con energía de tarde",3]
+,["V67","Niños · Talca (primera salida)","Estoy en Talca. Escríbeme la palabra turno y coordinamos.","Clara y cercana, sonrisa al final. Sostener 1 s después.","1º PRIORIDAD · CIERRE Talca (reemplaza el cierre de Conce)",4],
+["V68","Niños · Talca (primera salida)","Así es una tarde conmigo.","Alegre, como mostrando algo bonito.","2º PRIORIDAD · gancho corto sin nombrar ciudad",2],
+["V69","Niños · Talca (primera salida)","Mamá de Talca: ¿quién acompaña a tus hijos mientras trabajas?","Pregunta cálida, sin drama. Pausa corta después de Talca.","3º PRIORIDAD · GANCHO Talca",4],
+["V70","Niños · Talca (primera salida)","Soy Valeria, enfermera, y cuido niños en Talca, en su propia casa.","Presentación tranquila, mirando como a una mamá amiga.","Ángulo presentación · primera salida",5],
+["V71","Niños · Talca (primera salida)","¿Te tocó turno y no sabes con quién dejar a tus hijos? Conversemos.","Empática, sin alarmar. No prometer disponibilidad.","Ángulo turnos",4],
+["V72","Niños · Talca (primera salida)","Tus hijos se quedan en su casa, con sus cosas y su rutina, y yo los acompaño.","Pausada, que transmita calma.","Ángulo a domicilio",5],
+["V73","Niños · Talca (primera salida)","Que las tareas no queden para la noche: las hacemos juntos en la tarde.","Liviana, con una sonrisa.","Ángulo tareas",4],
+["V74","Niños · Talca (primera salida)","Cuando vuelves no tienes que adivinar: te cuento qué comieron, a qué jugaron y cómo estuvieron.","Segura y calma. Grabar solo si siempre entregas ese resumen.","Ángulo confianza",6],
+["V75","Niños · Talca (primera salida)","Estoy en Talca. Cuéntame qué días necesitas y lo conversamos.","Amable, sin apuro.","CIERRE Talca alternativo",4]
 ].map(([id,cat,t,tone,use,sec])=>({id,cat,t,tone,use,sec}));
 const ES={i:0,rec:null,stream:null,chunks:[],t0:0,raf:0,an:null,ac:null,db:null,takes:[],wl:null};
 const esMime=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
@@ -603,7 +613,7 @@ $("esPrev").onclick=()=>{if(ES.i>0){ES.i--;esDraw()}};$("esNext").onclick=()=>{i
 /* 27-11 PUENTE VOZ: sube cada toma directo a Drive ("VALERIA · Voz en off") */
 const VOZ_URL="https://script.google.com/macros/s/AKfycbwHBS_iuEkDu7dRCEsLi7uxI3He4jjRoesCSQo78VIG-3OUqyi43aQPCABK55Na9xhf/exec", VOZ_LLAVE="FABB87";
 async function vozSubir(t){const f=new File([t.blob],"VO_"+t.id+"_T"+t.n+"."+esExt,{type:t.blob.type||("audio/"+esExt)});
- const r=await fetch(VOZ_URL,{method:"POST",body:JSON.stringify({llave:VOZ_LLAVE,accion:"sesion",nombre:f.name,mime:f.type,bytes:f.size,sub:"Voz en off · Chiguayante"})});const j=await r.json();
+ const r=await fetch(VOZ_URL,{method:"POST",body:JSON.stringify({llave:VOZ_LLAVE,accion:"sesion",nombre:f.name,mime:f.type,bytes:f.size,sub:(+t.id.slice(1)>=67?"Voz en off · Talca":"Voz en off · Chiguayante")})});const j=await r.json();
  if(!j.ok)throw new Error(j.error||"puente");
  const put=await fetch(j.url,{method:"PUT",headers:{"Content-Type":f.type},body:f});if(!put.ok)throw new Error("subida "+put.status);return true}
 async function vozSubirTodo(){const g=ES.takes.filter(t=>t.ok);if(!g.length){$("esPh").textContent="Marca ★ las buenas primero";return}
