@@ -634,6 +634,26 @@ $("esUp").onclick=vozSubirTodo;
 $("esDl").onclick=async()=>{let g=ES.takes.filter(t=>t.ok);if(!g.length)g=ES.takes.slice();if(!g.length){$("esPh").textContent="Aún no hay tomas grabadas";return}const files=g.map(t=>new File([t.blob],"VO_"+t.id+"_T"+t.n+"."+esExt,{type:t.blob.type||("audio/"+esExt)}));$("esTakes").innerHTML="";if(navigator.share&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Voz en off Chiguayante"});$("esPh").textContent="Compartido: "+files.length+" audio(s)";return}catch(e){if(e.name==="AbortError"){$("esPh").textContent="Cancelado";return}}}$("esPh").textContent="Toca cada audio para bajarlo ("+g.length+")";g.forEach((t,k)=>{const a=document.createElement("a");a.href=URL.createObjectURL(files[k]);a.download=files[k].name;a.textContent="⬇ "+t.id+" T"+t.n;a.style.cssText="display:inline-block;margin:4px;padding:12px 16px;border-radius:99px;background:#2E9C8F;color:#fff;font-weight:700;text-decoration:none;font-size:16px";$("esTakes").appendChild(a)})};
 document.addEventListener("keydown",e=>{if($("esRec").hidden)return;const k=e.key;if(k===" "||k==="Enter"){e.preventDefault();esGo()}else if(k==="ArrowUp"||k==="b")esMark(true);else if(k==="ArrowDown"||k==="m")esMark(false)});
 if(!window.MediaRecorder||!navigator.mediaDevices){$("esWarn").hidden=false;$("esWarn").textContent="Este navegador no graba audio. Usa Chrome en asirilaboutique.github.io/nurse-app/director"}
+/* descargar TODAS las tomas en un ZIP que trae una sola carpeta */
+async function esZip(files){const T=[...Array(256)].map((_,n)=>{for(let i=0;i<8;i++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+ const crc=u=>{let c=0xFFFFFFFF;for(const x of u)c=T[(c^x)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+ const le=(...f)=>{const o=[];for(const[v,s]of f)for(let i=0;i<s;i++)o.push((v>>>(8*i))&255);return new Uint8Array(o)};
+ const d=new Date(),tm=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,dt=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate();
+ const parts=[],cen=[];let off=0,cs=0;
+ for(const f of files){const nm=new TextEncoder().encode(f.name),u=new Uint8Array(await f.blob.arrayBuffer()),c=crc(u);
+  const base=[[20,2],[0x800,2],[0,2],[tm,2],[dt,2],[c,4],[u.length,4],[u.length,4],[nm.length,2],[0,2]];
+  const lh=le([0x04034b50,4],...base),ch=le([0x02014b50,4],[20,2],...base,[0,2],[0,2],[0,2],[0,4],[off,4]);
+  parts.push(lh,nm,u);cen.push(ch,nm);off+=lh.length+nm.length+u.length;cs+=ch.length+nm.length}
+ return new Blob([...parts,...cen,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[cs,4],[off,4],[0,2])],{type:"application/zip"})}
+async function esZipTodas(){const b=document.getElementById("esAllDl"),say=t=>document.getElementById("esAllMsg").textContent=t;
+ b.disabled=true;try{await esAll();if(!ES.takes.length){say("No hay tomas guardadas en este navegador. Abre el mismo navegador y equipo donde grabaste.");return}
+  const hoy=new Date(),dia=hoy.getFullYear()+"-"+String(hoy.getMonth()+1).padStart(2,"0")+"-"+String(hoy.getDate()).padStart(2,"0"),dir="Voz-en-off-VE_"+dia,used=new Set();
+  const files=[...ES.takes].sort((a,c)=>a.id.localeCompare(c.id,undefined,{numeric:true})||a.n-c.n).map(t=>{const ext=(t.blob.type||"").includes("mp4")?"m4a":"webm";let base="VO_"+t.id+"_T"+t.n+(t.ok?"_BUENA":""),name=base,i=2;while(used.has(name))name=base+"_"+i++;used.add(name);return{name:dir+"/"+name+"."+ext,blob:t.blob}});
+  say("Armando "+files.length+" audios…");const a=document.createElement("a");a.href=URL.createObjectURL(await esZip(files));a.download=dir+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  say("Descarga iniciada: "+dir+".zip ("+files.length+" audios). Revisa Descargas.")}
+ catch(e){say("No se pudo armar la descarga: "+(e&&e.message||e))}finally{b.disabled=false}}
+(()=>{const w=document.createElement("div");w.style.cssText="margin:10px 0";w.innerHTML='<button type="button" id="esAllDl" style="padding:12px 18px;font-size:16px;font-weight:700;border:0;border-radius:99px;background:#2E9C8F;color:#fff">⬇ Descargar todas (una carpeta)</button><div id="esAllMsg" role="status" style="font-size:14px;margin-top:6px"></div>';
+ const row=document.getElementById("esCat").parentNode;row.parentNode.insertBefore(w,row.nextSibling);document.getElementById("esAllDl").onclick=esZipTodas})();
 esAll().then(esList);
 </script>
 
