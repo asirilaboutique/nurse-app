@@ -142,6 +142,7 @@ button.ia{border-color:var(--acc);color:var(--acc)}
 <div class="k">Valeria Enfermera · 🎙 Sala de estudio · voz en off <button data-m="ap" style="float:right">✕ Volver</button></div>
 <p class="s" id="esWarn" hidden></p>
 <details class="esTips"><summary>Antes de grabar (1 minuto)</summary><ol>
+<li><b>🎄 PEDIDO AMPARO · ASIRI Navidad (V76-V82):</b> elige la categoría «ASIRI · Navidad (reel Gift Card)». Graba primero V76 (narración completa, máximo 15 s) y luego las frases V77-V81 por escena. 2 tomas de cada una, 1 segundo de silencio al final, marca ★ la mejor y toca ☁ Subir a Drive. Con tu voz armamos la música después.</li>
 <li><b>PEDIDO AMPARO · Primera salida TALCA (V67-V75):</b> elige la categoría «Niños · Talca (primera salida)». Graba primero V67, V68 y V69: con esas tres armo las versiones Talca. Haz 2 tomas de cada una, deja 1 segundo de silencio al terminar, marca ★ la mejor y toca ☁ Subir a Drive.</li>
 <li><b>NUEVO 27-11 · Sesión «Tarde Chiguayante» (V55-V66):</b> elige esa categoría arriba. Graba primero V64 (la narración completa) y después las frases sueltas. Habla como si se lo contaras a una mamá amiga: cálida, sin apuro.</li>
 <li><b>Lugar:</b> dentro del clóset o junto a la cama con ropa y cojines: la tela se come el eco.</li>
@@ -574,6 +575,13 @@ const VO=[
 ["V73","Niños · Talca (primera salida)","Que las tareas no queden para la noche: las hacemos juntos en la tarde.","Liviana, con una sonrisa.","Ángulo tareas",4],
 ["V74","Niños · Talca (primera salida)","Cuando vuelves no tienes que adivinar: te cuento qué comieron, a qué jugaron y cómo estuvieron.","Segura y calma. Grabar solo si siempre entregas ese resumen.","Ángulo confianza",6],
 ["V75","Niños · Talca (primera salida)","Estoy en Talca. Cuéntame qué días necesitas y lo conversamos.","Amable, sin apuro.","CIERRE Talca alternativo",4]
+,["V76","ASIRI · Navidad (reel Gift Card)","Esta Navidad, regala ASIRI. ¿No sabes su talla? Regálale una Gift Card, llega directo a su correo. O elige tú el regalo: con el código NAVIDAD10 tienes un diez por ciento en compras sobre cincuenta mil. Feliz Navidad.","Cálida y elegante, como contándole un secreto a una amiga. Sonrisa en «Feliz Navidad».","1º PRIORIDAD · LARGO · narración completa del reel (debe caber en 15 s, una sola toma)",15]
+,["V77","ASIRI · Navidad (reel Gift Card)","Esta Navidad, regala ASIRI.","Luminosa, pausa breve antes de ASIRI.","Escena 1 · gancho (0-3 s)",3]
+,["V78","ASIRI · Navidad (reel Gift Card)","¿No sabes su talla? Regálale una Gift Card. Llega directo a su correo.","Complicidad, como resolviendo un problema.","Escena 2 · Gift Card (3-6,5 s)",4]
+,["V79","ASIRI · Navidad (reel Gift Card)","O elige tú el regalo: para tu mamá, tu hermana, tu amiga.","Cariño en cada nombre, sin apuro.","Escena 3 · polaroids (6,5-9,5 s)",3]
+,["V80","ASIRI · Navidad (reel Gift Card)","Con el código NAVIDAD10, diez por ciento de descuento en compras sobre cincuenta mil.","Clara, deletrear bien NAVIDAD-DIEZ.","Escena 4 · cupón (9,5-12,5 s)",4]
+,["V81","ASIRI · Navidad (reel Gift Card)","ASIRI la Boutique. Feliz Navidad.","Suave, con sonrisa. Sostener 1 s de silencio.","Escena 5 · cierre mariposa",3]
+,["V82","ASIRI · Navidad (reel Gift Card)","¿Todavía no tienes el regalo? Yo te ayudo.","Cercana, un poco pícara.","Gancho alternativo / historia",3]
 ].map(([id,cat,t,tone,use,sec])=>({id,cat,t,tone,use,sec}));
 const ES={i:0,rec:null,stream:null,chunks:[],t0:0,raf:0,an:null,ac:null,db:null,takes:[],wl:null};
 const esMime=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
@@ -613,7 +621,7 @@ $("esPrev").onclick=()=>{if(ES.i>0){ES.i--;esDraw()}};$("esNext").onclick=()=>{i
 /* 27-11 PUENTE VOZ: sube cada toma directo a Drive ("VALERIA · Voz en off") */
 const VOZ_URL="https://script.google.com/macros/s/AKfycbwHBS_iuEkDu7dRCEsLi7uxI3He4jjRoesCSQo78VIG-3OUqyi43aQPCABK55Na9xhf/exec", VOZ_LLAVE="FABB87";
 async function vozSubir(t){const f=new File([t.blob],"VO_"+t.id+"_T"+t.n+"."+esExt,{type:t.blob.type||("audio/"+esExt)});
- const r=await fetch(VOZ_URL,{method:"POST",body:JSON.stringify({llave:VOZ_LLAVE,accion:"sesion",nombre:f.name,mime:f.type,bytes:f.size,sub:(+t.id.slice(1)>=67?"Voz en off · Talca":"Voz en off · Chiguayante")})});const j=await r.json();
+ const r=await fetch(VOZ_URL,{method:"POST",body:JSON.stringify({llave:VOZ_LLAVE,accion:"sesion",nombre:f.name,mime:f.type,bytes:f.size,sub:(+t.id.slice(1)>=76?"Voz en off · ASIRI Navidad":+t.id.slice(1)>=67?"Voz en off · Talca":"Voz en off · Chiguayante")})});const j=await r.json();
  if(!j.ok)throw new Error(j.error||"puente");
  const put=await fetch(j.url,{method:"PUT",headers:{"Content-Type":f.type},body:f});if(!put.ok)throw new Error("subida "+put.status);return true}
 async function vozSubirTodo(){const g=ES.takes.filter(t=>t.ok);if(!g.length){$("esPh").textContent="Marca ★ las buenas primero";return}
