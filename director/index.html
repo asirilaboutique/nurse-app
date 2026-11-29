@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=../icon-192.png><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Rodajes Enfermera</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap">
@@ -633,6 +633,35 @@ $("esDl").onclick=async()=>{let g=ES.takes.filter(t=>t.ok);if(!g.length)g=ES.tak
 document.addEventListener("keydown",e=>{if($("esRec").hidden)return;const k=e.key;if(k===" "||k==="Enter"){e.preventDefault();esGo()}else if(k==="ArrowUp"||k==="b")esMark(true);else if(k==="ArrowDown"||k==="m")esMark(false)});
 if(!window.MediaRecorder||!navigator.mediaDevices){$("esWarn").hidden=false;$("esWarn").textContent="Este navegador no graba audio. Usa Chrome en asirilaboutique.github.io/nurse-app/director"}
 esAll().then(esList);
+</script>
+
+<script id="avisosPush">
+/* Avisos push: suscribe este celular y manda la suscripción a Drive (carpeta "Avisos") por el puente de voz */
+(()=>{const KEY="BPcFPj7xcaibMOY2g1gWdcc8yGKbN1iUXYk1Yd-BaWgULtZsdFIMWE58GHwO9PCZh3THxkSBWkuR-aooF-h5cak";
+const box=document.createElement("div");box.style.cssText="margin:10px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;font-size:14px";
+box.innerHTML='<button type="button" style="font:700 15px var(--body);padding:10px 16px;border-radius:99px;border:0;background:#14275F;color:#fff">🔔 Activar avisos en este celular</button> <button type="button" hidden style="font:inherit;padding:8px 14px;border-radius:99px">Copiar código</button><div role="status" style="margin-top:6px"></div>';
+const [on,cp]=box.querySelectorAll("button"),msg=box.querySelector("div"),say=t=>msg.textContent=t;
+const m=document.querySelector(".modes");m?m.parentNode.insertBefore(box,m):document.body.prepend(box);
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),alone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const b64=s=>Uint8Array.from(atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+on.onclick=async()=>{
+ if(!("serviceWorker"in navigator)||!window.PushManager||!window.Notification){say(ios&&!alone?"En iPhone: toca Compartir → Agregar a pantalla de inicio, abre el Director desde ese ícono y vuelve a tocar el botón.":"Este navegador no permite avisos. Ábrelo en Chrome (Android).");return}
+ on.disabled=true;
+ try{if(await Notification.requestPermission()!=="granted"){say("Los avisos quedaron sin permiso. Actívalos en los ajustes del navegador.");return}
+  say("Conectando…");await navigator.serviceWorker.register("../sw.js",{scope:"../"});const reg=await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(KEY)});
+  const code=JSON.stringify({equipo:ios?"iPhone":/Android/.test(navigator.userAgent)?"Android":"PC",fecha:new Date().toISOString(),sub:sub.toJSON()});
+  cp.hidden=false;cp.onclick=()=>navigator.clipboard.writeText(code).then(()=>say("Código copiado: pégalo en el chat."),()=>say("No se pudo copiar."));
+  try{const blob=new Blob([code],{type:"application/json"});
+   const j=await (await fetch(VOZ_URL,{method:"POST",body:JSON.stringify({llave:VOZ_LLAVE,accion:"sesion",nombre:"AVISOS_suscripcion_"+Date.now()+".json",mime:blob.type,bytes:blob.size,sub:"Avisos"})})).json();
+   if(!j.ok)throw 0;const put=await fetch(j.url,{method:"PUT",headers:{"Content-Type":blob.type},body:blob});if(!put.ok)throw 0;
+   say("✅ Celular registrado. Avisa en el chat «activé los avisos» para enviarte la prueba.")}
+  catch(e){say("Permiso listo, pero no se pudo enviar a Drive. Toca «Copiar código» y pégalo en el chat.")}
+ }catch(e){say("No se pudo activar: "+(e&&e.message||e))}finally{on.disabled=false}};
+/* el aviso puede abrir una categoría: ?voz=Talca */
+const q=new URLSearchParams(location.search).get("voz"),s=document.getElementById("esCat");
+if(q&&s){const o=[...s.options].find(o=>o.text.includes(q));if(o){s.value=o.value;s.dispatchEvent(new Event("change"));say("Categoría «"+o.text+"» lista: abre 🎙 Sala de estudio.")}}
+})();
 </script>
 
 <!--evo-->
