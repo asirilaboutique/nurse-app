@@ -142,6 +142,7 @@ button.ia{border-color:var(--acc);color:var(--acc)}
 <div class="k">Valeria Enfermera · 🎙 Sala de estudio · voz en off <button data-m="ap" style="float:right">✕ Volver</button></div>
 <p class="s" id="esWarn" hidden></p>
 <details class="esTips"><summary>Antes de grabar (1 minuto)</summary><ol>
+<li><b>🍼 PEDIDO AMPARO · Reel de bebés (V83-V90), URGENTE:</b> elige la categoría «Bebés · reel «Esta noche duermes tú»». Graba primero V83 (narración completa) y luego V84-V90 por escena. 2 tomas de cada una, 1 segundo de silencio al final, lugar silencioso, teléfono a unos 20 cm. Marca ★ la mejor y toca ☁ Subir a Drive; si falla, descarga el ZIP y déjalo en la carpeta AIDOIPS del escritorio.</li>
 <li><b>🎄 PEDIDO AMPARO · ASIRI Navidad (V76-V82):</b> elige la categoría «ASIRI · Navidad (reel Gift Card)». Graba primero V76 (narración completa, máximo 15 s) y luego las frases V77-V81 por escena. 2 tomas de cada una, 1 segundo de silencio al final, marca ★ la mejor y toca ☁ Subir a Drive. Con tu voz armamos la música después.</li>
 <li><b>PEDIDO AMPARO · Primera salida TALCA (V67-V75):</b> elige la categoría «Niños · Talca (primera salida)». Graba primero V67, V68 y V69: con esas tres armo las versiones Talca. Haz 2 tomas de cada una, deja 1 segundo de silencio al terminar, marca ★ la mejor y toca ☁ Subir a Drive.</li>
 <li><b>NUEVO 27-11 · Sesión «Tarde Chiguayante» (V55-V66):</b> elige esa categoría arriba. Graba primero V64 (la narración completa) y después las frases sueltas. Habla como si se lo contaras a una mamá amiga: cálida, sin apuro.</li>
@@ -582,6 +583,14 @@ const VO=[
 ,["V80","ASIRI · Navidad (reel Gift Card)","Con el código NAVIDAD10, diez por ciento de descuento en compras sobre cincuenta mil.","Clara, deletrear bien NAVIDAD-DIEZ.","Escena 4 · cupón (9,5-12,5 s)",4]
 ,["V81","ASIRI · Navidad (reel Gift Card)","ASIRI la Boutique. Feliz Navidad.","Suave, con sonrisa. Sostener 1 s de silencio.","Escena 5 · cierre mariposa",3]
 ,["V82","ASIRI · Navidad (reel Gift Card)","¿Todavía no tienes el regalo? Yo te ayudo.","Cercana, un poco pícara.","Gancho alternativo / historia",3]
+,["V83","Bebés · reel «Esta noche duermes tú»","¿Hace cuánto no duermes de corrido? Tú también necesitas apoyo. Soy Valeria, enfermera, en Talca. Cuido a tu bebé en tu casa, con turnos de día y de noche. Y después te cuento cómo estuvo. Escríbeme la palabra BEBÉ.","Cercana y tranquila, como conversando con una mamá cansada. Deja 1 segundo de pausa entre frases. Sonrisa al final.","1º PRIORIDAD · narración completa del reel (una sola toma, máximo 20 s)",20]
+,["V84","Bebés · reel «Esta noche duermes tú»","¿Hace cuánto no duermes de corrido?","Suave, con una pausa que invite a pensar.","Escena 1 · gancho",3]
+,["V85","Bebés · reel «Esta noche duermes tú»","Tú también necesitas apoyo.","Comprensiva, sin lástima.","Escena 2",3]
+,["V86","Bebés · reel «Esta noche duermes tú»","Soy Valeria, enfermera, en Talca.","Segura y con sonrisa.","Escena 3 · quién soy",4]
+,["V87","Bebés · reel «Esta noche duermes tú»","Cuido a tu bebé en tu casa.","Cálida.","Escena 4",3]
+,["V88","Bebés · reel «Esta noche duermes tú»","Con turnos de día y de noche.","Clara, sin apuro.","Escena 5",3]
+,["V89","Bebés · reel «Esta noche duermes tú»","Y después te cuento cómo estuvo.","Tranquila, que dé confianza.","Escena 6",3]
+,["V90","Bebés · reel «Esta noche duermes tú»","Escríbeme la palabra BEBÉ.","Amable y directa, remarcando BEBÉ.","Escena 7 · cierre",3]
 ].map(([id,cat,t,tone,use,sec])=>({id,cat,t,tone,use,sec}));
 const ES={i:0,rec:null,stream:null,chunks:[],t0:0,raf:0,an:null,ac:null,db:null,takes:[],wl:null};
 const esMime=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
