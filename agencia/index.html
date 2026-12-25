@@ -22,3 +22,12 @@ document.getElementById('on').onclick=async()=>{try{
  catch(e){m('No se pudo activar: '+e.message)}};
 cp.onclick=async()=>{try{await navigator.clipboard.writeText(c.value);cp.textContent='Copiado ✓'}catch{c.select();m('Mantén presionado el código para copiarlo.')}};
 </script></body></html>
+<script>
+/* avisos ya activados: entra directo a la agencia; si vuelves atrás queda solo «Abrir la agencia» */
+(async()=>{try{if(!('PushManager'in window)||Notification.permission!=='granted')return;
+ const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(!s)return;
+ const on=document.getElementById('on');on.hidden=true;
+ const aj=document.createElement('p');aj.innerHTML='Avisos activados ✓ · <u style="cursor:pointer">ver código</u>';on.after(aj);
+ aj.querySelector('u').onclick=()=>{c.value=JSON.stringify(s);c.hidden=cp.hidden=false};
+ if(!sessionStorage.getItem('ag')){sessionStorage.setItem('ag','1');location.href=document.querySelector('a').href}}catch(e){}})();
+</script>
