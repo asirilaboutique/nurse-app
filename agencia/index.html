@@ -12,7 +12,7 @@ textarea{width:100%;box-sizing:border-box;margin-top:12px;border-radius:12px;pad
 </main><script>
 const K='BPcFPj7xcaibMOY2g1gWdcc8yGKbN1iUXYk1Yd-BaWgULtZsdFIMWE58GHwO9PCZh3THxkSBWkuR-aooF-h5cak';
 const m=t=>document.getElementById('m').textContent=t,c=document.getElementById('c'),cp=document.getElementById('cp');
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());
 const b64=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
 document.getElementById('on').onclick=async()=>{try{
  if(!('PushManager'in window)){m('Primero agrega esta página a la pantalla de inicio, ábrela desde el icono y vuelve a tocar.');return}
