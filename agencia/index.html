@@ -1,0 +1,24 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>AGENCIA by Valeria</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGENCIA"><meta name="theme-color" content="#1E1F1A">
+<style>body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 35%,#2A2B25,#1E1F1A 70%);color:#F4EEE4;font:15px/1.5 system-ui,sans-serif;display:grid;place-items:center;text-align:center}
+main{width:min(360px,88vw);padding:24px 0}img{width:128px;border-radius:30px}h1{font-weight:300;letter-spacing:.34em;padding-left:.34em;margin:18px 0 0}small{display:block;color:#9FD8C6;letter-spacing:.4em;font-size:10px;text-transform:uppercase}
+a,button{display:block;width:100%;box-sizing:border-box;border-radius:99px;padding:15px;margin-top:12px;font:700 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a{background:#F4EEE4;color:#1E1F1A;margin-top:28px}button{background:none;color:#F4EEE4;border:1px solid rgba(244,238,228,.35)}
+textarea{width:100%;box-sizing:border-box;margin-top:12px;border-radius:12px;padding:10px;font:11px monospace;height:90px}p{color:#AEB6A0;font-size:13px}</style></head><body><main>
+<img src="icon-512.png" alt=""><h1>AGENCIA</h1><small>by Valeria</small>
+<a href="https://claude.ai/artifact/MJTXyFcEN4bqeGASC9WWwZ">Abrir la agencia</a>
+<button id="on">🔔 Activar avisos</button><p id="m" role="status"></p><textarea id="c" hidden readonly aria-label="Código para enviar a la agencia"></textarea><button id="cp" hidden>Copiar código</button>
+</main><script>
+const K='BPcFPj7xcaibMOY2g1gWdcc8yGKbN1iUXYk1Yd-BaWgULtZsdFIMWE58GHwO9PCZh3THxkSBWkuR-aooF-h5cak';
+const m=t=>document.getElementById('m').textContent=t,c=document.getElementById('c'),cp=document.getElementById('cp');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+const b64=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+document.getElementById('on').onclick=async()=>{try{
+ if(!('PushManager'in window)){m('Primero agrega esta página a la pantalla de inicio, ábrela desde el icono y vuelve a tocar.');return}
+ if(await Notification.requestPermission()!=='granted'){m('No se dio permiso. Actívalo en los ajustes de notificaciones del teléfono.');return}
+ const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(K)});
+ c.value=JSON.stringify(s);c.hidden=cp.hidden=false;m('Listo. Copia este código y pégalo en el chat de la agencia (una sola vez). No lo compartas con nadie más.')}
+ catch(e){m('No se pudo activar: '+e.message)}};
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(c.value);cp.textContent='Copiado ✓'}catch{c.select();m('Mantén presionado el código para copiarlo.')}};
+</script></body></html>
